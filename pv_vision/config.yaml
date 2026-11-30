@@ -1,12 +1,14 @@
 name: "Visión (Portería Virtual)"
-version: "0.4.0-alpha"
+version: "0.5.0-alpha"
 slug: pv_vision
 description: >
   Detector de personas + conteo de línea de una cámara RTSP (Dahua), en vivo
   24/7 o sobre archivos. Manda al backend de Portería Virtual solo los cruces
   y un latido (sin imágenes). Grabador opcional, sin recodificar, en
   /media/pv_vision/ (apagado, por ventanas horarias o solo los segmentos con
-  salidas del vivo), con retención máxima de 30 días. El video no sale de la Pi.
+  salidas del vivo), con retención máxima de 30 días. El video no sale de la
+  Pi, salvo con clips_acompanamiento (apagado por defecto): el clip de cada
+  alerta de acompañamiento que pide el backend.
 image: "ghcr.io/nupsterd/{arch}-pv-vision"
 
 arch:
@@ -64,6 +66,8 @@ options:
   heartbeat_interval_minutes: 15
   outbox_max_records: 100000
   outbox_max_age_days: 7
+  clips_acompanamiento: false
+  clips_sondeo_s: 10
 
 schema:
   camera_host: str
@@ -111,6 +115,8 @@ schema:
   heartbeat_interval_minutes: int(1,60)
   outbox_max_records: int(1000,1000000)
   outbox_max_age_days: int(1,30)
+  clips_acompanamiento: bool
+  clips_sondeo_s: int(5,60)
 
 map:
   - addon_config:rw
