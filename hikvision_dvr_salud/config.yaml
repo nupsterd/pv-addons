@@ -1,5 +1,5 @@
 name: "Salud del DVR Hikvision (Portería Virtual)"
-version: "0.5.1-alpha"
+version: "0.6.0-alpha"
 slug: hikvision_dvr_salud
 description: >
   Lee por ISAPI, con un usuario de solo lectura y a lo sumo una consulta por
@@ -15,7 +15,12 @@ description: >
   solo números al backend: la foto nunca sale de la Pi. Con eventos_nocturnos
   prendida (necesita verificacion_video), lee el registro Alarm del DVR en una
   ranura extra por ciclo y baja por RTSP los tramos de 2 s de los eventos
-  nocturnos y del sabotaje que pide el backend, solo para nuestro panel.
+  nocturnos y del sabotaje que pide el backend, solo para nuestro panel. Con
+  forzada_inmediata prendida (por defecto), una forzada en vivo saca primero una
+  foto en vivo por canal (la misma ruta de la ronda) y la sube, y sus tramos y
+  clips arrancan a la hora en que quedan listos, sin esperar el borde de la
+  ranura y siempre en serie. Con clip_escala (4 por defecto), el clip de la
+  forzada se baja a esa escala por un intermediario RTSP local (1 = como antes).
 
 image: "ghcr.io/nupsterd/{arch}-hikvision-dvr-salud"
 
@@ -48,6 +53,8 @@ options:
   ronda_banda_superior_px: 56
   ronda_banda_inferior_px: 72
   eventos_nocturnos: false
+  forzada_inmediata: true
+  clip_escala: 4
 
 schema:
   dvr_host: str
@@ -65,6 +72,8 @@ schema:
   ronda_banda_superior_px: int(0,200)
   ronda_banda_inferior_px: int(0,200)
   eventos_nocturnos: bool
+  forzada_inmediata: bool
+  clip_escala: float(1,8)
 
 map:
   - addon_config:rw    # /config -> /addon_configs/<slug>/ (auditoría visible desde el add-on SSH)
