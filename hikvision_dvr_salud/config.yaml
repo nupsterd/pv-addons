@@ -1,5 +1,5 @@
 name: "Salud del DVR Hikvision (Portería Virtual)"
-version: "0.6.0-alpha"
+version: "0.7.0-alpha"
 slug: hikvision_dvr_salud
 description: >
   Lee por ISAPI, con un usuario de solo lectura y a lo sumo una consulta por
@@ -21,6 +21,10 @@ description: >
   clips arrancan a la hora en que quedan listos, sin esperar el borde de la
   ranura y siempre en serie. Con clip_escala (4 por defecto), el clip de la
   forzada se baja a esa escala por un intermediario RTSP local (1 = como antes).
+  Con puerta_abierta_fotos prendida (apagada por defecto; necesita
+  forzada_inmediata), al escalar una alerta de puerta abierta saca una foto en
+  vivo por canal de la puerta (la misma ruta, seguidas) y la sube, siempre
+  detrás de la forzada.
 
 image: "ghcr.io/nupsterd/{arch}-hikvision-dvr-salud"
 
@@ -55,6 +59,7 @@ options:
   eventos_nocturnos: false
   forzada_inmediata: true
   clip_escala: 4
+  puerta_abierta_fotos: false
 
 schema:
   dvr_host: str
@@ -74,6 +79,7 @@ schema:
   eventos_nocturnos: bool
   forzada_inmediata: bool
   clip_escala: float(1,8)
+  puerta_abierta_fotos: bool
 
 map:
   - addon_config:rw    # /config -> /addon_configs/<slug>/ (auditoría visible desde el add-on SSH)
