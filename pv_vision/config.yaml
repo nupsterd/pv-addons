@@ -1,5 +1,5 @@
 name: "Visión (Portería Virtual)"
-version: "0.5.0-alpha"
+version: "0.5.1-alpha"
 slug: pv_vision
 description: >
   Detector de personas + conteo de línea de una cámara RTSP (Dahua), en vivo
