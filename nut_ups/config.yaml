@@ -1,5 +1,5 @@
 name: "NUT UPS (Portería Virtual)"
-version: "0.1.0-alpha"
+version: "0.1.1-alpha"
 slug: nut_ups
 description: >
   Lee el estado y la batería de una UPS desde el add-on NUT (upsd, LIST VAR),
