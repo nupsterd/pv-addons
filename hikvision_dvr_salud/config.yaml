@@ -1,5 +1,5 @@
 name: "Salud del DVR Hikvision (Portería Virtual)"
-version: "0.8.0-alpha"
+version: "0.9.0-alpha"
 slug: hikvision_dvr_salud
 description: >
   Lee por ISAPI, con un usuario de solo lectura y a lo sumo una consulta por
@@ -14,8 +14,9 @@ description: >
   dentro del mismo cupo de una consulta por minuto), la analiza en la Pi y manda
   solo números al backend: la foto nunca sale de la Pi. Con eventos_nocturnos
   prendida (necesita verificacion_video), lee el registro Alarm del DVR en una
-  ranura extra por ciclo y baja por RTSP los tramos de 2 s de los eventos
-  nocturnos y del sabotaje que pide el backend, solo para nuestro panel. Con
+  ranura extra por ciclo (con la lectura atrasada, hasta 4 páginas seguidas en
+  esa ranura) y baja por RTSP los tramos de 2 s de los eventos nocturnos y del
+  sabotaje que pide el backend, solo para nuestro panel. Con
   forzada_inmediata prendida (por defecto), una forzada en vivo saca primero una
   foto en vivo por canal (la misma ruta de la ronda) y la sube, y sus tramos y
   clips arrancan a la hora en que quedan listos, sin esperar el borde de la
